@@ -107,6 +107,20 @@ Prefer this to setting `$PYTHONPATH`. Child processes inherit
 `$PYTHONPATH`, so it also changes the Python used by the filters and by
 pandoc.
 
+```vim
+" $VIMRUNTIME/**/autoload/dist/vim9.vim :79-93:
+" g:Openprg defaults to 'explorer.exe' on Windows and WSL if it's in PATH,
+" 'xdg-open' on Linux, and 'open' on MacOS.
+if has('unix') && !has('macunix') && executable('xdg-open')
+  " Linux or other Unix-like system (excluding macOS)
+  let g:Openprg = 'xdg-open'
+endif
+```
+
+Vim 9 assumes Windows paths if `explorer.exe` is executable from WSL.
+[VimwikiConvert! `:h panvimwiki-VimwikiConvert`](#vimwikiconvert)
+will not open Word correctly.
+
 Platform notes:
 
 - **Linux system Vim** is linked to the distribution's Python, and other

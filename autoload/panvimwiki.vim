@@ -82,6 +82,9 @@ function! panvimwiki#convert(bang, ...) abort "{{{
     endif
 
     " Open in MS Word.
+    " $VIMRUNTIME/**/autoload/dist/vim9.vim :79-93:
+    " g:Openprg defaults to 'explorer.exe' on Windows and WSL if it's in PATH,
+    " 'xdg-open' on Linux, and 'open' on MacOS.
     if a:bang
       call dist#vim9#Open(l:output)
     endif

@@ -1,5 +1,5 @@
 *panvimwiki.txt*                Filter and convert Vimwiki notes using pandoc.
-                          For Vim 9.1    Last change: Fri Nov 13 13:11:37 2026
+                          For Vim 9.1    Last change: Sat Nov 14 14:30:45 2026
 
 ==============================================================================
 Table of Contents                               *panvimwiki-table-of-contents*
@@ -125,6 +125,19 @@ g:panvimwiki_python_path, before `packadd! panvimwiki`:
 
 Prefer this to setting `$PYTHONPATH`. Child processes inherit `$PYTHONPATH`, so
 it also changes the Python used by the filters and by pandoc.
+
+>vim
+    " $VIMRUNTIME/**/autoload/dist/vim9.vim :79-93:
+    " g:Openprg defaults to 'explorer.exe' on Windows and WSL if it's in PATH,
+    " 'xdg-open' on Linux, and 'open' on MacOS.
+    if has('unix') && !has('macunix') && executable('xdg-open')
+      " Linux or other Unix-like system (excluding macOS)
+      let g:Openprg = 'xdg-open'
+    endif
+<
+
+Vim 9 assumes Windows paths if `explorer.exe` is executable from WSL.
+VimwikiConvert! |panvimwiki-VimwikiConvert| will not open Word correctly.
 
 Platform notes:
 
