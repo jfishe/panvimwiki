@@ -39,6 +39,8 @@ def main(doc=None):
     newdoc = pf.load()
     for _ in range(5):
         newdoc = pf.run_filter(action, prepare=prepare, finalize=finalize, doc=newdoc)
+        # run_filter returns None only when called without a doc.
+        assert newdoc is not None
 
     return pf.dump(newdoc)
 
