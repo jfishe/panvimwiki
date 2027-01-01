@@ -102,11 +102,15 @@ myst_enable_extensions = [
 
 # myst-anchors -l 5 README.md
 myst_heading_anchors = 5
+# Sphinx decodes anchors before comparing, so it never matches page ids that
+# are themselves percent-encoded, e.g., vimhelp.org and neovim.io.
+# "^!" is the Sphinx default.
+linkcheck_anchors_ignore = ["^!", r".*%[0-9A-Fa-f]{2}"]
 linkcheck_anchors_ignore_for_url = [
     "https://github.com/JessicaTegner/pypandoc",
-    "https://neovim.io/doc/user/repeat.html",
-    "https://neovim.io/doc/user/windows.html",
 ]
+# Cloudflare challenges automated clients with 403.
+linkcheck_ignore = [r"https://coveralls\.io/github/"]
 
 # The suffix of source filenames.
 source_suffix = [".rst", ".md"]
@@ -119,7 +123,7 @@ master_doc = "index"
 
 # General information about the project.
 project = "panvimwiki"
-copyright = "2023, John D. Fisher"
+copyright = "2024-2027, John D. Fisher"
 
 # The version info for the project you're documenting, acts as replacement for
 # |version| and |release|, also used in various other places throughout the

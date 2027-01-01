@@ -363,9 +363,9 @@ so switch to built-in `dist#vim9#Open()` for `VimwikiConvert!`.
 [pandoc]: https://pandoc.org/
 [pandoc citations]: https://pandoc.org/MANUAL.html#citation-syntax
 [pandoc v3.10]: https://pandoc.org/releases.html#pandoc-3.10-2026-06-03
-[pandoc v3.12]: https://pandoc.org/releases.html#pandoc-3.12
-[pandoc v3.14]: https://pandoc.org/releases.html#pandoc-3.14
-[pandoc v3.15]: https://pandoc.org/releases.html#pandoc-3.15
+[pandoc v3.12]: https://pandoc.org/releases.html#pandoc-3.12-2026-09-27
+[pandoc v3.14]: https://pandoc.org/releases.html#pandoc-3.14-2026-11-10
+[pandoc v3.15]: https://pandoc.org/releases.html#pandoc-3.15-2026-12-16
 [pinact]: https://github.com/suzuki-shunsuke/pinact
 [pyrefly]: https://pyrefly.org/
 [pysec-2026-2132]: https://access.redhat.com/errata/RHSA-2026:24761
