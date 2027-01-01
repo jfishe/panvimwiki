@@ -102,13 +102,7 @@ def pandoc_filter_fixture():
         with open(markdown_output) as f:
             expected = f.read()
 
-        if filters in [
-            "pandoc_filter/delete_tag_lines.md",
-        ]:
-            marks = pytest.mark.xfail(reason=f"{filters} not implemented")
-            yield pytest.param(test_input, expected, id=filters, marks=marks)
-        else:
-            yield pytest.param(test_input, expected, id=filters)
+        yield pytest.param(test_input, expected, id=filters)
 
 
 @pytest.mark.parametrize(
@@ -160,6 +154,54 @@ def test_delete_tag_lines_disorder():
             encoding="utf8",
         )
     assert "AttributeError" in str(excinfo.value)
+
+
+@pytest.mark.parametrize(
+    "test_input, expected",
+    [
+        pytest.param(":computer:\n", "", id="emoji_tag"),
+        pytest.param(":work:computer:\n", "", id="tags"),
+        pytest.param(":a: :b:\n", "", id="spaced_tags"),
+        pytest.param("- item\n:a:b:\n", "- item\n", id="below_list_item"),
+        pytest.param("Term:: def\n:a:\n", "Term:: def\n", id="below_definition"),
+        pytest.param("para\n:a:\n", "para\n", id="below_paragraph"),
+        pytest.param(" :smile:\n", " :smile:\n", id="indented_emoji"),
+        pytest.param("- a\n  :b:\n", "- a\n  :b:\n", id="wrapped_inline_tag"),
+        pytest.param(":smile: hello\n", ":smile: hello\n", id="leading_emoji"),
+        pytest.param("Fix :computer:\n", "Fix :computer:\n", id="inline_tag"),
+        pytest.param("```\n:a:\n```\n", "```\n:a:\n```\n", id="fenced_code"),
+        pytest.param("::: {.x}\na\n:::\n", "::: {.x}\na\n:::\n", id="fenced_div"),
+    ],
+)
+def test_delete_tag_lines_markdown(test_input: str, expected: str):
+    """Given Vimwiki markdown, delete only tag lines from the first column."""
+    filter_out = subprocess.run(
+        "delete_tag_lines_markdown",
+        capture_output=True,
+        encoding="utf8",
+        input=test_input,
+        check=True,
+    )
+    assert filter_out.stdout == expected
+
+
+@pytest.mark.parametrize(
+    "test_input",
+    [":book:work:", ":smile: hello world", "[x]{.foo} hello"],
+)
+def test_delete_tag_lines_leading_span(test_input: str):
+    """Given a paragraph starting with a Span other than a tag, keep it."""
+    kwargs = {
+        "to": "markdown",
+        "format": "commonmark_x+wikilinks_title_after_pipe",
+        "encoding": "utf8",
+    }
+    expected = pypandoc.convert_text(test_input, **kwargs)
+    assert expected.strip()
+    assert (
+        pypandoc.convert_text(test_input, filters=["delete_tag_lines"], **kwargs)
+        == expected
+    )
 
 
 def test_delete_bullet_star_wrapped():

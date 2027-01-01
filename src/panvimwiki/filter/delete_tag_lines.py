@@ -12,6 +12,20 @@ def prepare(doc):
     doc.tagline = False
 
 
+def starts_with_tag(elem) -> bool:
+    """Return whether elem starts with a Vimwiki tag.
+
+    Pandoc's vimwiki reader parses a tag as an empty anchor Span followed by a
+    Span of class "tag". Other Spans include emoji and bracketed_spans.
+    """
+    return (
+        len(elem.content) > 1
+        and isinstance(elem.content[0], pf.Span)
+        and isinstance(elem.content[1], pf.Span)
+        and "tag" in elem.content[1].classes
+    )
+
+
 def action(elem, doc):
     """Remove Vimwiki tag lines, e.g., :tag1:tag2:.
 
@@ -22,7 +36,7 @@ def action(elem, doc):
     try:
         if (
             isinstance(elem, pf.Para)
-            and isinstance(elem.content[0], pf.Span)
+            and starts_with_tag(elem)
             # pyrefly: ignore[missing-attribute]
             and elem.content[-1].classes == ["tag"]  # pyright: ignore [ reportAttributeAccessIssue ]
         ):
@@ -43,7 +57,7 @@ def finalize(doc):
 
 
 def main(doc=None):
-    """Remove taskwiki heading.
+    """Remove Vimwiki tag lines.
 
     Pandoc filter using panflute
     """

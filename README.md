@@ -256,6 +256,24 @@ echo '- [ ] Bulleted list done0 item 0 should NOT appear' \
 - [.] Bulleted list done1 item 1 should appear
 ```
 
+##### delete_tag_lines_markdown
+
+Delete lines which only contain Vimwiki tags from Vimwiki markdown.
+Tag lines begin in the first column.
+Indent a line which only contains emoji to keep it.
+For Vimwiki syntax use the pandoc filter, [delete_tag_lines].
+
+```bash
+printf '# Heading\n:work:computer:\n\n :smile:\n' |
+  delete_tag_lines_markdown
+```
+
+```text
+# Heading
+
+ :smile:
+```
+
 #### Pandoc Filters
 
 Panvimwiki provides plain text pre-filters,
@@ -263,7 +281,9 @@ pandoc filters and post-filters for use from the command line.
 
 ##### delete_tag_lines
 
-Delete lines which only contain Vimwiki tags, e.g., ':tag1:tag2:'
+Delete lines which only contain Vimwiki tags, e.g., ':tag1:tag2:'.
+Requires `pandoc --from=vimwiki`.
+For Vimwiki markdown use the pre-filter, [delete_tag_lines_markdown].
 
 ##### delete_empty_heading
 
@@ -451,6 +471,7 @@ vim -Nu tests/vim/vimrc -c 'Vader tests/vim/*.vader'
 [conquer of completion (coc)]: https://github.com/neoclide/coc.nvim
 [definition_lists]: https://pandoc.org/MANUAL.html#extension-definition_lists
 [delete_tag_lines]: #delete_tag_lines
+[delete_tag_lines_markdown]: #delete_tag_lines_markdown
 [delete_task_pending]: #delete_task_pending
 [g:panvimwiki_python_path]: #g-panvimwiki-python-path
 [g:panvimwiki_settings]: #g-panvimwiki-settings

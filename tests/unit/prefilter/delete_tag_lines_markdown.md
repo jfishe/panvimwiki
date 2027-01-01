@@ -1,10 +1,10 @@
 # Vimwiki Tag Lines and In-line Tags
 
 ``` bash
-cat delete_tag_lines.md |
+cat delete_tag_lines_markdown.md |
+  delete_tag_lines_markdown |
   pandoc --from=markdown+wikilinks_title_after_pipe-task_lists-citations \
-  --filter=delete_tag_lines \
-  --to=markdown > out/delete_tag_lines.md.md
+  --to=markdown > out/delete_tag_lines_markdown.md.md
 ```
 
 In normal paragraphs :InlineTagShouldAppear:InlineTagShouldAppear:

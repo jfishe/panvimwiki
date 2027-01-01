@@ -190,7 +190,10 @@ def wiki2pandoc(
 
     if vim.eval("vimwiki#vars#get_wikilocal('syntax')") == "markdown":
         local_format: str = FORMAT
-        prefilters = PREFILTER + ("definition_list_pandoc",)
+        prefilters = PREFILTER + (
+            "delete_tag_lines_markdown",
+            "definition_list_pandoc",
+        )
     else:
         local_format = "vimwiki"
         prefilters = PREFILTER

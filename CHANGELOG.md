@@ -17,6 +17,8 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 - `g:panvimwiki_python_path` adds virtual environment `site-packages`
   directories to Vim's Python `sys.path`.
+- `delete_tag_lines_markdown` pre-filter deletes tag lines, which begin in the
+  first column, when `:VimwikiConvert` converts Vimwiki markdown.
 
 ### Changed
 
@@ -28,7 +30,10 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 <!-- ### Removed -->
 
-<!-- ### Fixed -->
+### Fixed
+
+- `delete_tag_lines` no longer raises an error for paragraphs which start with
+  emoji or attributed text, e.g., `:smile: hello`.
 
 <!-- ### Security -->
 
