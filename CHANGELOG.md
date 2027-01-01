@@ -13,6 +13,20 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 ## [Unreleased]
 
+<!-- ### Added -->
+
+<!-- ### Changed -->
+
+<!-- ### Deprecated -->
+
+<!-- ### Removed -->
+
+<!-- ### Fixed -->
+
+<!-- ### Security -->
+
+## [1.2.0] - 2027-01-01
+
 ### Added
 
 - `g:panvimwiki_python_path` adds virtual environment `site-packages`
@@ -24,11 +38,11 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 - README installation: install the filters with `uv tool install` and give
   Vim its own environment that matches Vim's Python version.
+- `:VimwikiConvert` runs `delete_tag_lines_markdown` from `PATH` for Vimwiki
+  markdown. Upgrade the command line filters, e.g.,
+  `uv tool upgrade panvimwiki`, together with the Vim plugin and the Python
+  package for Vim.
 - Expected test results per [pandoc v3.15].
-
-<!-- ### Deprecated -->
-
-<!-- ### Removed -->
 
 ### Fixed
 
@@ -36,8 +50,6 @@ The format is based on [Keep a Changelog], and this project adheres to
   emoji or attributed text, e.g., `:smile: hello`.
 - `delete_tag_lines` keeps paragraphs that start with a tag and also contain
   text, e.g., `:a: middle text :b:`.
-
-<!-- ### Security -->
 
 ## [1.1.0] - 2026-11-13
 
@@ -351,6 +363,7 @@ so switch to built-in `dist#vim9#Open()` for `VimwikiConvert!`.
 [0.9.0]: https://github.com/jfishe/panvimwiki/compare/0.8.0...0.9.0
 [1.0.0]: https://github.com/jfishe/panvimwiki/compare/0.12.0...1.0.0
 [1.1.0]: https://github.com/jfishe/panvimwiki/compare/1.0.0...1.1.0
+[1.2.0]: https://github.com/jfishe/panvimwiki/compare/1.1.0...1.2.0
 [conventional commits]: https://www.conventionalcommits.org/en/v1.0.0/
 [definition_lists]: https://pandoc.org/MANUAL.html#extension-definition_lists
 [kdheepak/panvimdoc v4.0.1]: https://github.com/kdheepak/panvimdoc
@@ -373,7 +386,7 @@ so switch to built-in `dist#vim9#Open()` for `VimwikiConvert!`.
 [reference links]: https://pandoc.org/MANUAL.html#reference-links
 [semantic line breaks]: https://sembr.org/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
-[unreleased]: https://github.com/jfishe/panvimwiki/compare/1.1.0...HEAD
+[unreleased]: https://github.com/jfishe/panvimwiki/compare/1.2.0...HEAD
 [vim-zettel]: https://github.com/michal-h21/vim-zettel
 [vimjas/vint]: https://github.com/vimjas/vint
 [zizmor]: https://docs.zizmor.sh/

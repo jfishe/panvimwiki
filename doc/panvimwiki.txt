@@ -1,5 +1,5 @@
 *panvimwiki.txt*                Filter and convert Vimwiki notes using pandoc.
-                          For Vim 9.1    Last change: Fri Jan  1 13:12:25 2027
+                          For Vim 9.1    Last change: Fri Jan  1 15:51:12 2027
 
 ==============================================================================
 Table of Contents                               *panvimwiki-table-of-contents*
@@ -29,7 +29,7 @@ Table of Contents                               *panvimwiki-table-of-contents*
 1. Introduction                                      *panvimwiki-introduction*
 
 Panvimwiki provides tools for conversion to Microsoft Word docx or other output
-formats supported by Pandoc <https://pandoc.org/> Panvimwiki provides command
+formats supported by Pandoc <https://pandoc.org/>. Panvimwiki provides command
 line tools as well as Vim commands to concatenate and convert Diary Notes or
 convert any Vimwiki note.
 
