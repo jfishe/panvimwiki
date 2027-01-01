@@ -34,6 +34,8 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 - `delete_tag_lines` no longer raises an error for paragraphs which start with
   emoji or attributed text, e.g., `:smile: hello`.
+- `delete_tag_lines` keeps paragraphs that start with a tag and also contain
+  text, e.g., `:a: middle text :b:`.
 
 <!-- ### Security -->
 

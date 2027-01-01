@@ -126,21 +126,26 @@ def test_pandoc_filter(test_input: str, expected: str):
     assert test_input == expected
 
 
-def test_delete_tag_lines_disorder():
+@pytest.mark.parametrize(
+    "tagline",
+    [
+        pytest.param(
+            ":TagShouldNotAppear:TagShouldNotAppear2:\n"
+            "[[mailto:Hancock, John R. <none@nowhere.org>|Hancock, John R.]]:: "
+            "below the tagline. "
+            "Pandoc Vimwiki reader parses this as one paragraph, "
+            "with a Softbreak between.\n",
+            id="above",
+        ),
+        pytest.param(":a:\ntext\n:b:\n", id="above_and_below"),
+    ],
+)
+def test_delete_tag_lines_disorder(tagline: str):
     """test_delete_tag_lines_disorder.
 
     Given tagline above tagged paragraph, raise AttributeError with helpful
     error message.
     """
-    tagline = (
-        r":TagShouldNotAppear:TagShouldNotAppear2:"
-        "\n"
-        r"[[mailto:Hancock, John R. <none@nowhere.org>|Hancock, John R.]]:: "
-        r"below the tagline. "
-        r"Pandoc Vimwiki reader parses this as one paragraph, "
-        r"with a Softbreak between."
-        "\n"
-    )
     match = (
         "Vimwiki tagline should follow the item tagged. "
         "Try moving the tagline below the paragraph."
@@ -202,6 +207,40 @@ def test_delete_tag_lines_leading_span(test_input: str):
         pypandoc.convert_text(test_input, filters=["delete_tag_lines"], **kwargs)
         == expected
     )
+
+
+@pytest.mark.parametrize(
+    "test_input",
+    [
+        pytest.param(":a: middle text :b:", id="text_between_tags"),
+        pytest.param(":a: text", id="leading_tag"),
+        pytest.param(":a: `code` :b:", id="code_between_tags"),
+        pytest.param(":a: TODO :b:", id="span_between_tags"),
+        pytest.param(":a: one\ntwo :b:", id="wrapped_text"),
+    ],
+)
+def test_delete_tag_lines_keeps_text(test_input: str):
+    """Given a paragraph with text beside its in-line tags, keep it."""
+    kwargs = {"to": "markdown", "format": "vimwiki", "encoding": "utf8"}
+    expected = pypandoc.convert_text(test_input, **kwargs)
+    assert expected.strip()
+    assert (
+        pypandoc.convert_text(test_input, filters=["delete_tag_lines"], **kwargs)
+        == expected
+    )
+
+
+@pytest.mark.parametrize("test_input", [":a:", ":a:b:", ":a: :b:", ":a:b:\n:c:"])
+def test_delete_tag_lines_only_tags(test_input: str):
+    """Given a paragraph of only tags, delete it."""
+    filter_out = pypandoc.convert_text(
+        test_input,
+        to="markdown",
+        format="vimwiki",
+        filters=["delete_tag_lines"],
+        encoding="utf8",
+    )
+    assert filter_out.strip() == ""
 
 
 def test_delete_bullet_star_wrapped():
