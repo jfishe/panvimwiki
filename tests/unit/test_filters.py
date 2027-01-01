@@ -36,7 +36,7 @@ def pandoc_filter_fixture():
         filter_input.glob("*.*"),
         postfilter_input.glob("*.*"),
     ):
-        filters = str(wiki_input.stem)
+        filters = wiki_input.stem
         markdown_output: Path = wiki_input.parent / "out" / wiki_input.name
         markdown_output = markdown_output.with_suffix(markdown_output.suffix + ".md")
 
@@ -52,17 +52,17 @@ def pandoc_filter_fixture():
 
             if wiki_input.suffix == ".wiki":
                 test_input = pypandoc.convert_text(
-                    str(filter_out.stdout),
+                    filter_out.stdout,
                     to="markdown",
                     format="vimwiki",
                 )
             else:
                 test_input = pypandoc.convert_text(
-                    str(filter_out.stdout),
+                    filter_out.stdout,
                     to="markdown",
                     format=FORMAT,
                 )
-            filters = "plain_text_pre_filter/" + filters + str(wiki_input.suffix)
+            filters = "plain_text_pre_filter/" + filters + wiki_input.suffix
         elif filter_input == wiki_input.parent:
             if wiki_input.suffix == ".wiki":
                 test_input = pypandoc.convert_file(
@@ -82,7 +82,7 @@ def pandoc_filter_fixture():
                         filters,
                     ],
                 )
-            filters = "pandoc_filter/" + filters + str(wiki_input.suffix)
+            filters = "pandoc_filter/" + filters + wiki_input.suffix
         elif postfilter_input == wiki_input.parent:
             stdin = pypandoc.convert_file(
                 source_file=wiki_input,
@@ -99,7 +99,7 @@ def pandoc_filter_fixture():
             )
 
             test_input = filter_out.stdout
-            filters = "plain_text_post_filter/" + filters + str(wiki_input.suffix)
+            filters = "plain_text_post_filter/" + filters + wiki_input.suffix
         else:
             continue
 

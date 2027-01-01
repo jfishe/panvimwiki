@@ -22,7 +22,7 @@ def search_not(diaryout: Path) -> tuple[list[str], ...]:
     should_pattern = re.compile(r"should appear|shouldappear", re.IGNORECASE)
     containsnot = []
     containsshould = []
-    with fileinput.input(diaryout, openhook=fileinput.hook_encoded("utf-8")) as fin:
+    with fileinput.input(diaryout, encoding="utf-8") as fin:
         for line in fin:
             research = re.search(not_pattern, line)
             if research is not None:

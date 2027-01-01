@@ -98,7 +98,7 @@ def catdiary(
 
     with (
         open(diaryout, "w", encoding="utf8") as fout,
-        fileinput.input(files=diaryin, openhook=fileinput.hook_encoded("utf-8")) as fin,
+        fileinput.input(files=diaryin, encoding="utf-8") as fin,
     ):
         for line in fin:
             fout.write(line)
