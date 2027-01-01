@@ -1,5 +1,5 @@
 *panvimwiki.txt*                Filter and convert Vimwiki notes using pandoc.
-                          For Vim 9.1    Last change: Sat Nov 14 14:30:45 2026
+                          For Vim 9.1    Last change: Fri Jan  1 10:13:09 2027
 
 ==============================================================================
 Table of Contents                               *panvimwiki-table-of-contents*
@@ -40,10 +40,10 @@ convert any Vimwiki note.
 Panvimwiki has three parts, and each one is installed separately:
 
 1. Pandoc <https://pandoc.org/>.
-2. The command line filters. They must be on `PATH`, because the Vim
-commands also run them.
-3. The Vim plugin, plus the panvimwiki Python package where Vim’s
-|:python3| can import it.
+2. The command line filters.
+They must be on `PATH`, because the Vim commands also run them.
+3. The Vim plugin, plus the panvimwiki Python package
+where Vim’s |:python3| can import it.
 
 
 PANDOC                                                     *panvimwiki-pandoc*
@@ -92,8 +92,8 @@ install panvimwiki in `pack/*/start/panvimwiki`.
 PYTHON PACKAGE FOR VIM                     *panvimwiki-python-package-for-vim*
 
 The commands run `:python3 import panvimwiki` inside Vim, so the package must
-be installed for **Vim’s** Python, which may differ from the Python on
-`PATH`. First, ask Vim which Python it uses:
+be installed for Vim’s Python, which may differ from the Python on `PATH`.
+First, ask Vim which Python it uses:
 
 >vim
     :py3 import sys; print(sys.version)
@@ -137,30 +137,35 @@ it also changes the Python used by the filters and by pandoc.
 <
 
 Vim 9 assumes Windows paths if `explorer.exe` is executable from WSL.
-VimwikiConvert! |panvimwiki-VimwikiConvert| will not open Word correctly.
+|panvimwiki-VimwikiConvert| will not open Word correctly.
 
 Platform notes:
 
-- **Linux system Vim** is linked to the distribution’s Python, and other
-    Vim plugins may rely on packages installed with apt (or another system
-    package manager). Build the environment on that same interpreter with
-    `--python-preference=system`, so uv does not substitute its own Python
-    build. Use `--system-site-packages` so the apt packages stay visible
-    instead of being replaced by different copies. To keep later
-    `uv sync` runs on the system interpreter, also add
-    `python-preference = "system"` under `[tool.uv]` in `pyproject.toml`.
-    g:panvimwiki_python_path adds the environment after the system
-    directories, so when apt also provides one of panvimwiki’s
-    dependencies (e.g., `python3-dateutil`), Vim imports the apt copy. If
-    that copy is older than panvimwiki requires, upgrade it with apt, or
-    remove it if no other package needs it.
-- **Windows** Vim loads Python dynamically. Set pythonthreedll <https://vimhelp.org/options.txt.html#%27pythonthreedll%27> (and
-    pythonthreehome <https://vimhelp.org/options.txt.html#%27pythonthreehome%27> if needed) to the base interpreter of the
-    environment. That interpreter is the `home =` entry in
-    `.venv/pyvenv.cfg`.
-- **Neovim** runs Python in a separate host process, so the version does
-    not need to match. Add `pynvim` to the environment (`uv add pynvim`) and
-    point |g:python3_host_prog| at it, e.g.,
+- Linux system Vim is linked to the distribution’s Python,
+    and other Vim plugins may rely on packages installed with apt
+    (or another system package manager).
+    Build the environment on
+    that same interpreter with `--python-preference=system`,
+    so uv does not substitute its own Python build.
+    Use `--system-site-packages`
+    so the apt packages stay visible instead of being replaced by different
+    copies.
+    To keep later `uv sync` runs on the system interpreter,
+    also add `python-preference = "system"` under `[tool.uv]` in `pyproject.toml`.
+    g:panvimwiki_python_path adds the environment after the system directories,
+    so when apt also provides one of panvimwiki’s dependencies (e.g.,
+    `python3-dateutil`), Vim imports the apt copy.
+    If that copy is older than panvimwiki requires, upgrade it with apt,
+    or remove it if no other package needs it.
+- Windows Vim loads Python dynamically.
+    Set pythonthreedll <https://vimhelp.org/options.txt.html#%27pythonthreedll%27> (and pythonthreehome <https://vimhelp.org/options.txt.html#%27pythonthreehome%27> if needed) to the base interpreter
+    of the environment.
+    That interpreter is the `home =` entry in `.venv/pyvenv.cfg`.
+- Neovim runs Python in a separate host process,
+    so the version does not need to match.
+    Add `pynvim` to the environment
+    (`uv add pynvim`)
+    and point |g:python3_host_prog| at it, e.g.,
     `let g:python3_host_prog = expand('~/.vim/.venv/bin/python')`.
     `g:panvimwiki_python_path` is not needed.
 
@@ -246,9 +251,10 @@ delete_bullet_star                             *panvimwiki-delete_bullet_star*
 
 Remove unordered lists which use the star (asterisk) bullet marker.
 
-The pre-filter does not remove task list items (see delete_task_pending). The
-pre-filter also deletes the wrapped lines and nested items of a deleted bullet,
-i.e., the following lines indented more than the bullet, up to a blank line.
+The pre-filter does not remove task list items (see
+|panvimwiki-delete_task_pending|). The pre-filter also deletes the wrapped
+lines and nested items of a deleted bullet, i.e., the following lines indented
+more than the bullet, up to a blank line.
 
 >bash
     echo '- Bulleted list item 1 should appear' \
@@ -290,7 +296,7 @@ Delete lines which only contain Vimwiki tags, e.g., ':tag1:tag2:'
 delete_empty_heading                         *panvimwiki-delete_empty_heading*
 
 Remove headings that do not have any children or paragraphs. Remove tag lines
-first, delete_tag_lines or the heading is not considered empty.
+first, |panvimwiki-delete_tag_lines| or the heading is not considered empty.
 
 
 delete_taskwiki_heading                   *panvimwiki-delete_taskwiki_heading*
@@ -376,7 +382,8 @@ VimwikiConvertWeek[!]                          *panvimwiki-VimwikiConvertWeek*
 Concatenate DiaryNotes for Monday through current buffer and convert. With !,
 open in default viewer.
 
-After concatenating DiaryNotes for the week, behave as VimwikiConvert.
+After concatenating DiaryNotes for the week, behave as
+|panvimwiki-VimwikiConvert|.
 
 
 VimwikiReference                                 *panvimwiki-VimwikiReference*

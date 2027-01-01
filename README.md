@@ -15,26 +15,26 @@ reference-links: true
 
 ## Introduction
 
-Panvimwiki provides tools for conversion to Microsoft Word docx or other
-output formats supported by [Pandoc] Panvimwiki provides command line
-tools as well as Vim commands to concatenate and convert Diary Notes or
-convert any Vimwiki note.
+Panvimwiki provides tools for conversion to Microsoft Word docx
+or other output formats supported by [Pandoc] Panvimwiki provides command line
+tools as well as Vim commands to concatenate and convert Diary Notes or convert
+any Vimwiki note.
 
 ## Installation
 
 Panvimwiki has three parts, and each one is installed separately:
 
 1. [Pandoc].
-2. The command line filters. They must be on `PATH`, because the Vim
-   commands also run them.
-3. The Vim plugin, plus the panvimwiki Python package where Vim's
-   [:python3] can import it.
+2. The command line filters.
+   They must be on `PATH`, because the Vim commands also run them.
+3. The Vim plugin, plus the panvimwiki Python package
+   where Vim's [:python3] can import it.
 
 ### Pandoc
 
 Panvimwiki requires [Pandoc].
-Installation with [pixi] is recommended
-because the system version, e.g., with Ubuntu, may be too old.
+Installation with [pixi] is recommended because the system version, e.g.,
+with Ubuntu, may be too old.
 Or download from the website.
 [Pypandoc] supports binary installation of pandoc.
 
@@ -50,8 +50,9 @@ which delete_bullet_star # Windows: where delete_bullet_star
 
 ### Vim Plugin
 
-Using the Vim 8 native packages, panvimwiki should install in
-`pack/*/opt/panvimwiki` because it depends on [:python3].
+Using the Vim 8 native packages,
+panvimwiki should install in `pack/*/opt/panvimwiki`
+because it depends on [:python3].
 
 ```bash
 # Adjust dest to suit, e.g., $HOME/vimfiles/pack/vimwiki/opt/panvimwiki
@@ -59,9 +60,10 @@ dest="$HOME/.vim/pack/vimwiki/opt/panvimwiki"
 git clone https://github.com/jfishe/panvimwiki.git "$dest"
 ```
 
-Panvimwiki requires Vim compiled with Python 3, so add the following to
-[vimrc] prior to [:filetype-plugin-on]. See [:packadd] for an
-explanation. Otherwise, install panvimwiki in `pack/*/start/panvimwiki`.
+Panvimwiki requires Vim compiled with Python 3,
+so add the following to [vimrc] prior to [:filetype-plugin-on].
+See [:packadd] for an explanation.
+Otherwise, install panvimwiki in `pack/*/start/panvimwiki`.
 
 ```vim
 if has('python3')
@@ -71,9 +73,10 @@ endif
 
 ### Python Package for Vim
 
-The commands run `:python3 import panvimwiki` inside Vim, so the package
-must be installed for **Vim's** Python, which may differ from the Python
-on `PATH`. First, ask Vim which Python it uses:
+The commands run `:python3 import panvimwiki` inside Vim,
+so the package must be installed for Vim's Python,
+which may differ from the Python on `PATH`.
+First, ask Vim which Python it uses:
 
 ```vim
 :py3 import sys; print(sys.version)
@@ -81,8 +84,8 @@ on `PATH`. First, ask Vim which Python it uses:
 ```
 
 Then create a virtual environment with the same Python minor version
-(panvimwiki requires Python 3.10 or later). For example, with a [uv]
-project next to your vimrc:
+(panvimwiki requires Python 3.10 or later).
+For example, with a [uv] project next to your vimrc:
 
 ```bash
 cd ~/.vim # Windows: ~/vimfiles
@@ -103,9 +106,9 @@ let g:panvimwiki_python_path = '~/.vim/.venv/lib/python3.*/site-packages'
 let g:panvimwiki_python_path = '~/vimfiles/.venv/Lib/site-packages'
 ```
 
-Prefer this to setting `$PYTHONPATH`. Child processes inherit
-`$PYTHONPATH`, so it also changes the Python used by the filters and by
-pandoc.
+Prefer this to setting `$PYTHONPATH`.
+Child processes inherit `$PYTHONPATH`,
+so it also changes the Python used by the filters and by pandoc.
 
 ```vim
 " $VIMRUNTIME/**/autoload/dist/vim9.vim :79-93:
@@ -118,31 +121,35 @@ endif
 ```
 
 Vim 9 assumes Windows paths if `explorer.exe` is executable from WSL.
-[VimwikiConvert! `:h panvimwiki-VimwikiConvert`](#vimwikiconvert)
-will not open Word correctly.
+[VimwikiConvert!](#vimwikiconvert) will not open Word correctly.
 
 Platform notes:
 
-- **Linux system Vim** is linked to the distribution's Python, and other
-  Vim plugins may rely on packages installed with apt (or another system
-  package manager). Build the environment on that same interpreter with
-  `--python-preference=system`, so uv does not substitute its own Python
-  build. Use `--system-site-packages` so the apt packages stay visible
-  instead of being replaced by different copies. To keep later
-  `uv sync` runs on the system interpreter, also add
-  `python-preference = "system"` under `[tool.uv]` in `pyproject.toml`.
-  [g:panvimwiki_python_path] adds the environment after the system
-  directories, so when apt also provides one of panvimwiki's
-  dependencies (e.g., `python3-dateutil`), Vim imports the apt copy. If
-  that copy is older than panvimwiki requires, upgrade it with apt, or
-  remove it if no other package needs it.
-- **Windows** Vim loads Python dynamically. Set [pythonthreedll] (and
-  [pythonthreehome] if needed) to the base interpreter of the
-  environment. That interpreter is the `home =` entry in
-  `.venv/pyvenv.cfg`.
-- **Neovim** runs Python in a separate host process, so the version does
-  not need to match. Add `pynvim` to the environment (`uv add pynvim`) and
-  point [g:python3_host_prog] at it, e.g.,
+- Linux system Vim is linked to the distribution's Python,
+  and other Vim plugins may rely on packages installed with apt
+  (or another system package manager).
+  Build the environment on
+  that same interpreter with `--python-preference=system`,
+  so uv does not substitute its own Python build.
+  Use `--system-site-packages`
+  so the apt packages stay visible instead of being replaced by different
+  copies.
+  To keep later `uv sync` runs on the system interpreter,
+  also add `python-preference = "system"` under `[tool.uv]` in `pyproject.toml`.
+  [g:panvimwiki_python_path] adds the environment after the system directories,
+  so when apt also provides one of panvimwiki's dependencies (e.g.,
+  `python3-dateutil`), Vim imports the apt copy.
+  If that copy is older than panvimwiki requires, upgrade it with apt,
+  or remove it if no other package needs it.
+- Windows Vim loads Python dynamically.
+  Set [pythonthreedll] (and [pythonthreehome] if needed) to the base interpreter
+  of the environment.
+  That interpreter is the `home =` entry in `.venv/pyvenv.cfg`.
+- Neovim runs Python in a separate host process,
+  so the version does not need to match.
+  Add `pynvim` to the environment
+  (`uv add pynvim`)
+  and point [g:python3_host_prog] at it, e.g.,
   `let g:python3_host_prog = expand('~/.vim/.venv/bin/python')`.
   `g:panvimwiki_python_path` is not needed.
 
@@ -167,8 +174,8 @@ Refer to `:h vim-zettel.txt`, especially `:h g:zettel_options`.
 
 ### Command Line Shell
 
-Panvimwiki provides plain text pre-filters and pandoc filters for use
-from the command line.
+Panvimwiki provides plain text pre-filters and pandoc filters
+for use from the command line.
 
 For example from a bash prompt:
 
@@ -220,10 +227,10 @@ convert(
 
 Remove unordered lists which use the star (asterisk) bullet marker.
 
-The pre-filter does not remove task list items (see
-[delete_task_pending]). The pre-filter also deletes the wrapped lines
-and nested items of a deleted bullet, i.e., the following lines indented
-more than the bullet, up to a blank line.
+The pre-filter does not remove task list items (see [delete_task_pending]).
+The pre-filter also deletes the wrapped lines
+and nested items of a deleted bullet, i.e.,
+the following lines indented more than the bullet, up to a blank line.
 
 ```bash
 echo '- Bulleted list item 1 should appear' \
@@ -237,8 +244,7 @@ echo '- Bulleted list item 1 should appear' \
 
 ##### delete_task_pending
 
-Delete pending tasks, including their wrapped lines and nested
-items.
+Delete pending tasks, including their wrapped lines and nested items.
 
 ```bash
 echo '- [ ] Bulleted list done0 item 0 should NOT appear' \
@@ -252,8 +258,8 @@ echo '- [ ] Bulleted list done0 item 0 should NOT appear' \
 
 #### Pandoc Filters
 
-Panvimwiki provides plain text pre-filters, pandoc filters and
-post-filters for use from the command line.
+Panvimwiki provides plain text pre-filters,
+pandoc filters and post-filters for use from the command line.
 
 ##### delete_tag_lines
 
@@ -261,8 +267,9 @@ Delete lines which only contain Vimwiki tags, e.g., ':tag1:tag2:'
 
 ##### delete_empty_heading
 
-Remove headings that do not have any children or paragraphs. Remove tag
-lines first, [delete_tag_lines] or the heading is not considered empty.
+Remove headings that do not have any children or paragraphs.
+Remove tag lines first, [delete_tag_lines]
+or the heading is not considered empty.
 
 ##### delete_taskwiki_heading
 
@@ -311,19 +318,20 @@ e.g., a `- [X]` task followed by a `- [.]` task.
 
 #### Local Commands
 
-These commands are only available (and meaningful) when you are
-currently in a Vimwiki file.
+These commands are only available
+(and meaningful) when you are currently in a Vimwiki file.
 
 ##### VimwikiConvert[!]
 
-Convert the current Vimwiki buffer. With !, open with default viewer.
+Convert the current Vimwiki buffer.
+With !, open with default viewer.
 
-Convert the current Vimwiki [:buffer] to the selected output format (default:
-docx) specified in [g:panvimwiki_settings].
+Convert the current Vimwiki [:buffer] to the selected output format
+(default: docx) specified in [g:panvimwiki_settings].
 
 Copy the path to the Word file to the clipboard register "+ [quoteplus].
-On Windows Subsystem for Linux (WSL), convert the path from POSIX to
-Windows before copying to clipboard.
+On Windows Subsystem for Linux (WSL),
+convert the path from POSIX to Windows before copying to clipboard.
 
 Remove extraneous info:
 
@@ -332,8 +340,7 @@ Remove extraneous info:
 - Non-task bullet lines, e.g., `* [[URI|Description]]` or `* Text`
 - Remove empty parent/child headings.
 
-If in markdown format, convert Vimwiki definition lists to
-[definition_lists].
+If in markdown format, convert Vimwiki definition lists to [definition_lists].
 
 ##### VimwikiConvertWeek[!]
 
@@ -344,10 +351,10 @@ After concatenating DiaryNotes for the week, behave as [VimwikiConvert].
 
 ##### VimwikiReference
 
-If in markdown format, expand [Pandoc Citations] in the current file and
-append to the end of the file. The Yaml metadata should
-[specify the bibliographic data] and
-the [Citation Style Language (CSL)].
+If in markdown format, expand [Pandoc Citations] in the current file
+and append to the end of the file.
+The Yaml metadata should [specify the bibliographic data]
+and the [Citation Style Language (CSL)].
 
 Add the following to `.markdownlint.yml` to suppress `MD033`:
 
@@ -361,21 +368,22 @@ MD033:
     - "div"
 ```
 
-`VimwikiReference` overwrites the file, so Vim may prompt to reload the
-buffer (cf. Warning `:h W12`). If you choose not to reload the buffer,
+`VimwikiReference` overwrites the file, so Vim may prompt to reload the buffer
+(cf. Warning `:h W12`).
+If you choose not to reload the buffer,
 `:h :DiffOrig` facilitate review of the changes.
 
 ##### VimwikiMarkdownFormat
 
 If in markdown format, convert `:h vimwiki-syntax-links`
-[wikilinks_title_after_pipe] to [Inline links],
-without the "wikilink" title that pandoc adds by default.
+[wikilinks_title_after_pipe] to [Inline links], without the "wikilink" title
+that pandoc adds by default.
 Preserve `:h vimwiki-todo-lists`, using [task_lists].
-Preserve `:h vimwiki-syntax-lists` definition lists, using
-[definition_lists].
+Preserve `:h vimwiki-syntax-lists` definition lists, using [definition_lists].
 
-`VimwikiMarkdownFormat` overwrites the file, so Vim may prompt to reload the
-buffer (cf. Warning `:h W12`). If you choose not to reload the buffer,
+`VimwikiMarkdownFormat` overwrites the file,
+so Vim may prompt to reload the buffer (cf. Warning `:h W12`).
+If you choose not to reload the buffer,
 `:h :DiffOrig` facilitate review of the changes.
 
 ### Settings
@@ -384,9 +392,8 @@ buffer (cf. Warning `:h W12`). If you choose not to reload the buffer,
 
 ##### g:panvimwiki_settings
 
-Optionally add the following to or, preferably,
-'~/.vim/plugin/vimwiki.vim'. Panvimwiki defaults to docx format,
-without extra_args.
+Optionally add the following to or, preferably, '~/.vim/plugin/vimwiki.vim'.
+Panvimwiki defaults to docx format, without extra_args.
 
 ```vim
 let g:panvimwiki_settings = {
@@ -400,10 +407,11 @@ let g:panvimwiki_settings = {
 ##### g:panvimwiki_python_path
 
 A String or List of directories to add to Vim's Python `sys.path` with
-`site.addsitedir()`. Use it for a virtual environment's `site-packages`
-(see [Python Package for Vim](#python-package-for-vim)). Each entry is
-expanded with `glob()`, so `~` and wildcards work. Set it before
-panvimwiki loads, i.e., before `packadd! panvimwiki`.
+`site.addsitedir()`.
+Use it for a virtual environment's `site-packages`
+(see [Python Package for Vim](#python-package-for-vim)).
+Each entry is expanded with `glob()`, so `~` and wildcards work.
+Set it before panvimwiki loads, i.e., before `packadd! panvimwiki`.
 
 ```vim
 let g:panvimwiki_python_path = [
@@ -413,9 +421,9 @@ let g:panvimwiki_python_path = [
 
 ## Development and Testing
 
-Pandoc is required for testing; install it separately (see
-[Installation](#installation)). Then create an isolated Python environment
-with [uv]:
+Pandoc is required for testing; install it separately
+(see [Installation](#installation)).
+Then create an isolated Python environment with [uv]:
 
 ```bash
 git clone https://github.com/jfishe/panvimwiki.git
