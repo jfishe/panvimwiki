@@ -70,3 +70,35 @@ Execute (plugin/panvimwiki.vim: g:panvimwiki_python_path accepts a List):
   Assert py3eval('__import__("panvimwiki_fake_list").VALUE') == 7,
         \ 'ERROR: List entry in g:panvimwiki_python_path not importable'
   unlet g:test_list_dir
+
+Execute (plugin/panvimwiki.vim: s:AddPythonPath handles unset, String and List):
+  " Keep this the last block that sources plugin/panvimwiki.vim. Sourcing
+  " redefines s:AddPythonPath() and resets its profile counts, so covimerage
+  " only sees calls made after the final source.
+  unlet! g:panvimwiki_python_path
+  unlet g:panvimwiki_loaded
+  execute 'source ' .. g:panvimwiki_path .. '/plugin/panvimwiki.vim'
+  let g:test_scripts = getscriptinfo({'name': 'plugin/panvimwiki\.vim$'})
+  AssertEqual 1, len(g:test_scripts)
+  let g:AddPythonPath = function('<SNR>' .. g:test_scripts[0].sid .. '_AddPythonPath')
+
+  let g:test_sys_path = py3eval('__import__("sys").path')
+  call g:AddPythonPath()
+  AssertEqual g:test_sys_path, py3eval('__import__("sys").path')
+
+  let g:test_string_dir = tempname()
+  call mkdir(g:test_string_dir, 'p')
+  let g:panvimwiki_python_path = g:test_string_dir
+  call g:AddPythonPath()
+  Assert index(py3eval('__import__("sys").path'), g:test_string_dir) >= 0,
+        \ 'ERROR: String g:panvimwiki_python_path not added to sys.path'
+
+  let g:test_list_dir = tempname()
+  call mkdir(g:test_list_dir, 'p')
+  let g:panvimwiki_python_path = [g:test_list_dir]
+  call g:AddPythonPath()
+  Assert index(py3eval('__import__("sys").path'), g:test_list_dir) >= 0,
+        \ 'ERROR: List g:panvimwiki_python_path not added to sys.path'
+
+  unlet g:panvimwiki_python_path g:test_scripts g:AddPythonPath
+  unlet g:test_sys_path g:test_string_dir g:test_list_dir

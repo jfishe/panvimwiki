@@ -1,0 +1,18 @@
+Execute (coc#source#markdown#init describes the source):
+  let g:source = coc#source#markdown#init()
+  AssertEqual 'Zettelkasten', g:source.shortcut
+  Assert index(g:source.filetypes, 'vimwiki') >= 0,
+        \ 'ERROR: filetypes: ' .. string(g:source.filetypes)
+  unlet g:source
+
+Execute (coc#source#markdown#complete offers values for type and status):
+  let g:items = []
+  let g:Callback = {items -> extend(g:items, items)}
+
+  call coc#source#markdown#complete({'line': 'type:'}, g:Callback)
+  AssertEqual [' literature', ' reference', ' index', ' note'], g:items
+
+  let g:items = []
+  call coc#source#markdown#complete({'line': 'status:'}, g:Callback)
+  AssertEqual [' Create', ' Process', ' Reviewed'], g:items
+  unlet g:items g:Callback

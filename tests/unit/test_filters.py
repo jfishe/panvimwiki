@@ -1,11 +1,15 @@
 """Unit Tests pandoc filters Vimwiki files."""
 
+import io
 import subprocess
 from itertools import chain
 from pathlib import Path
 
 import pypandoc
 import pytest
+
+from panvimwiki.filter.definition_list_pandoc import definition_list_pandoc
+from panvimwiki.filter.prefilter import prefilter
 
 FORMAT = "markdown+wikilinks_title_after_pipe-task_lists-citations"
 
@@ -262,3 +266,21 @@ def test_delete_bullet_star_wrapped():
         check=True,
     )
     assert filter_out.stdout == ""
+
+
+def test_definition_list_pandoc_before_fence():
+    """Given a code fence after a definition list, separate and keep the code."""
+    lines = ["Term:: def", "```", "a:: b", "```"]
+    expected = ["Term", ": def", "", "```", "a:: b", "```"]
+    assert definition_list_pandoc(lines) == expected
+
+
+def test_prefilter_keeps_continuation(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    """Given delete_continuation=False, delete only the matching line."""
+    # fileinput reads file names from sys.argv and falls back to stdin.
+    monkeypatch.setattr("sys.argv", ["prefilter"])
+    monkeypatch.setattr("sys.stdin", io.StringIO("keep\n* drop\n  child\n"))
+    prefilter(delete=r"^\* ")
+    assert capsys.readouterr().out == "keep\n  child\n"
