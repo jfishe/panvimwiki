@@ -1,5 +1,8 @@
 ---
+title: Try ZettelNew
 date: 2023-09-16
+tags: Zettelkasten
+type: note
 link-citations: true
 references:
   - author:
@@ -27,9 +30,6 @@ references:
     publisher-place: New York
     title: Conditions on transformations
     type: paper-conference
-tags: Zettelkasten
-title: Try ZettelNew
-type: note
 ---
 
 Hey [Adding to the House of Dude](230916-1043)

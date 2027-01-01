@@ -22,6 +22,7 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 - README installation: install the filters with `uv tool install` and give
   Vim its own environment that matches Vim's Python version.
+- Expected test results per [pandoc v3.15].
 
 <!-- ### Deprecated -->
 
@@ -357,6 +358,7 @@ so switch to built-in `dist#vim9#Open()` for `VimwikiConvert!`.
 [pandoc v3.10]: https://pandoc.org/releases.html#pandoc-3.10-2026-06-03
 [pandoc v3.12]: https://pandoc.org/releases.html#pandoc-3.12
 [pandoc v3.14]: https://pandoc.org/releases.html#pandoc-3.14
+[pandoc v3.15]: https://pandoc.org/releases.html#pandoc-3.15
 [pinact]: https://github.com/suzuki-shunsuke/pinact
 [pyrefly]: https://pyrefly.org/
 [pysec-2026-2132]: https://access.redhat.com/errata/RHSA-2026:24761
