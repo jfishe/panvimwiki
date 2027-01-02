@@ -19,15 +19,18 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 <!-- ### Deprecated -->
 
-<!-- ### Removed -->
+### Removed
+
+- Support for Python 3.10, 3.11 and 3.12. If Vim uses an older Python, stay on
+  the previous release.
 
 <!-- ### Fixed -->
 
 ### Security
 
-- The `dev` and `docs` dependency groups require Python 3.13 or later, which
-  removes vulnerable `docutils` and `filelock` versions from `uv.lock`.
-  The package still supports Python 3.10 or later.
+- Requiring Python 3.13 removes vulnerable `docutils` and `filelock` versions
+  from `uv.lock`.
+- `make audit` no longer ignores PYSEC-2026-2132 (`click`), which was withdrawn.
 
 ## [1.2.0] - 2027-01-01
 

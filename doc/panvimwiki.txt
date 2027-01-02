@@ -1,5 +1,5 @@
 *panvimwiki.txt*                Filter and convert Vimwiki notes using pandoc.
-                          For Vim 9.1    Last change: Fri Jan  1 15:51:12 2027
+                          For Vim 9.1    Last change: Fri Jan  1 16:09:44 2027
 
 ==============================================================================
 Table of Contents                               *panvimwiki-table-of-contents*
@@ -101,7 +101,7 @@ First, ask Vim which Python it uses:
 <
 
 Then create a virtual environment with the same Python minor version
-(panvimwiki requires Python 3.10 or later). For example, with a uv
+(panvimwiki requires Python 3.13 or later). For example, with a uv
 <https://github.com/astral-sh/uv> project next to your vimrc:
 
 >bash

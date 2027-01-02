@@ -24,12 +24,8 @@ test: vader $(ENVFILE)  ## Run pytest with pretty printing, in a virtual environ
 	uv sync --group=dev --group=testing
 	uv run --env-file=.env -- pytest --pretty
 
-audit: ## Audit dependencies for known vulnerabilities. PYSEC-2026-2132 is ignored only for the vader group (see pyproject.toml).
-	# `--no-group`/`--no-default-groups` do not actually exclude a group's
-	# packages from `uv audit` (as of uv 0.11.28, preview `audit` command) so
-	# non-vader groups must be selected explicitly via repeated `--only-group`.
-	uv audit --only-group dev --only-group docs --only-group lint --only-group testing
-	uv audit --only-group vader --ignore PYSEC-2026-2132
+audit: ## Audit dependencies and GitHub workflows for known vulnerabilities.
+	uv audit --preview-features audit-command
 	uvx zizmor --persona=auditor "$(CURDIR)"
 
 vader: $(VADER_INPUT) $(bundledir)/vader.vim $(bundledir)/vimwiki $(bundledir)/panvimwiki $(ENVFILE) | $(bundledir)/ $(tmpdir)/  ## Required for tox -e vim and tests/vim/test_vimwiki_convert.py::test_vim_vader_all Clone Vader and Vimwiki. Link panvimwiki folders.

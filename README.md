@@ -84,7 +84,7 @@ First, ask Vim which Python it uses:
 ```
 
 Then create a virtual environment with the same Python minor version
-(panvimwiki requires Python 3.10 or later).
+(panvimwiki requires Python 3.13 or later).
 For example, with a [uv] project next to your vimrc:
 
 ```bash

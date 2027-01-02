@@ -115,8 +115,6 @@ This can easily be done via [uv]:
 # can conflict with Vim compiled python, affecting `coverage.py`.
 # Allowing system python and packages aligns Vim and Tox.
 uv venv --system-site-packages --python-preference=system
-# The dev and docs groups require Python 3.13 or later. For an older Vim Python,
-# replace --dev with --no-dev, and install tox with `uv tool install`.
 uv sync --all-extras --dev --group=testing --python=3.13
 source .venv/bin/activate
 ```

@@ -10,7 +10,7 @@ from panvimwiki.catvimwiki import catdiary, get_last_monday
 
 
 @pytest.fixture(scope="function")
-def catdiary_fixture() -> Generator[Path, None, None]:
+def catdiary_fixture() -> Generator[Path]:
     """Concatenate Vimwiki diary entries two non-contiguous days.
 
     Concatenate `vimwiki/diary/2017-04-24.wiki` and

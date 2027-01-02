@@ -14,7 +14,7 @@ authors = [{ name = "John D. Fisher", email = "jdfenw@gmail.com" }]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE.txt"]
-requires-python = ">=3.10"
+requires-python = ">=3.13"
 dynamic = ["version"]
 
 # https://pypi.org/classifiers/
@@ -26,9 +26,6 @@ classifiers = [
     "Natural Language :: English",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: Implementation :: CPython",
@@ -139,7 +136,6 @@ codeformatters = [ # options: a list of enabled code formatter languages (defaul
   "python",
   # "bash",
 ]
-# Python 3.13+ only:
 exclude = [ # options: a list of file path pattern strings
   "**/.venv/**",
   "**/.tox/**",
@@ -239,19 +235,3 @@ conflicts = [
       { group = "vader" },
     ],
 ]
-# PYSEC-2026-2132 (click<8.3.3 command-injection in click.edit()) is ignored
-# only when auditing the `vader` group, via `make audit`, because `uv audit`
-# ignores are matched by vulnerability ID alone with no package/version
-# scoping: a blanket `audit.ignore` here would also silence this ID for any
-# unrelated future dependency that happens to trigger it. covimerage (vader
-# group, dev-only Vim coverage tool) pins click<7.1 and is incompatible with
-# click 8 (unmaintained since 2021); it never calls click.edit(), so the risk
-# does not apply to this usage.
-
-# Development tools only; the package itself still supports `requires-python`.
-# Patched docutils (>=0.23.1) needs sphinx>=9.2, which needs Python 3.13, and
-# patched filelock (>=4.3.0, via tox) needs Python 3.11. Without these bounds,
-# uv.lock also holds vulnerable versions for older Pythons.
-[tool.uv.dependency-groups]
-dev = { requires-python = ">=3.13" }
-docs = { requires-python = ">=3.13" }
