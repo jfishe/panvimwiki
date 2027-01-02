@@ -323,3 +323,15 @@ extlinks = {
 }
 
 print(f"loading configurations for {project} {version} ...", file=sys.stderr)
+
+# -- Included files ----------------------------------------------------------
+
+
+def link_license_page(app, relative_path, parent_docname, content):
+    """Point the README license link at the Sphinx page for LICENSE.txt."""
+    if relative_path.name == "README.md":
+        content[0] = content[0].replace("](LICENSE.txt)", "](license.md)")
+
+
+def setup(app):
+    app.connect("include-read", link_license_page)

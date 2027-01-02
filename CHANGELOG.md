@@ -21,7 +21,10 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 <!-- ### Removed -->
 
-<!-- ### Fixed -->
+### Fixed
+
+- Sphinx documentation: the README license badge links to the License page
+  instead of a missing `LICENSE.txt`.
 
 <!-- ### Security -->
 
