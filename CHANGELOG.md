@@ -19,20 +19,13 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 <!-- ### Deprecated -->
 
-### Removed
-
-- Support for Python 3.10, 3.11 and 3.12. If Vim uses an older Python, stay on
-  the previous release.
+<!-- ### Removed -->
 
 <!-- ### Fixed -->
 
-### Security
+<!-- ### Security -->
 
-- Requiring Python 3.13 removes vulnerable `docutils` and `filelock` versions
-  from `uv.lock`.
-- `make audit` no longer ignores PYSEC-2026-2132 (`click`), which was withdrawn.
-
-## [1.2.0] - 2027-01-01
+## [2.0.0] - 2027-01-01
 
 ### Added
 
@@ -51,12 +44,23 @@ The format is based on [Keep a Changelog], and this project adheres to
   package for Vim.
 - Expected test results per [pandoc v3.15].
 
+### Removed
+
+- Support for Python 3.10, 3.11 and 3.12. If Vim uses an older Python, stay on
+  1.1.0.
+
 ### Fixed
 
 - `delete_tag_lines` no longer raises an error for paragraphs which start with
   emoji or attributed text, e.g., `:smile: hello`.
 - `delete_tag_lines` keeps paragraphs that start with a tag and also contain
   text, e.g., `:a: middle text :b:`.
+
+### Security
+
+- Requiring Python 3.13 removes vulnerable `docutils` and `filelock` versions
+  from `uv.lock`.
+- `make audit` no longer ignores PYSEC-2026-2132 (`click`), which was withdrawn.
 
 ## [1.1.0] - 2026-11-13
 
@@ -370,7 +374,7 @@ so switch to built-in `dist#vim9#Open()` for `VimwikiConvert!`.
 [0.9.0]: https://github.com/jfishe/panvimwiki/compare/0.8.0...0.9.0
 [1.0.0]: https://github.com/jfishe/panvimwiki/compare/0.12.0...1.0.0
 [1.1.0]: https://github.com/jfishe/panvimwiki/compare/1.0.0...1.1.0
-[1.2.0]: https://github.com/jfishe/panvimwiki/compare/1.1.0...1.2.0
+[2.0.0]: https://github.com/jfishe/panvimwiki/compare/1.1.0...2.0.0
 [conventional commits]: https://www.conventionalcommits.org/en/v1.0.0/
 [definition_lists]: https://pandoc.org/MANUAL.html#extension-definition_lists
 [kdheepak/panvimdoc v4.0.1]: https://github.com/kdheepak/panvimdoc
@@ -393,7 +397,7 @@ so switch to built-in `dist#vim9#Open()` for `VimwikiConvert!`.
 [reference links]: https://pandoc.org/MANUAL.html#reference-links
 [semantic line breaks]: https://sembr.org/
 [semantic versioning]: https://semver.org/spec/v2.0.0.html
-[unreleased]: https://github.com/jfishe/panvimwiki/compare/1.2.0...HEAD
+[unreleased]: https://github.com/jfishe/panvimwiki/compare/2.0.0...HEAD
 [vim-zettel]: https://github.com/michal-h21/vim-zettel
 [vimjas/vint]: https://github.com/vimjas/vint
 [zizmor]: https://docs.zizmor.sh/
