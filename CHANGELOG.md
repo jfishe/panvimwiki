@@ -23,7 +23,11 @@ The format is based on [Keep a Changelog], and this project adheres to
 
 <!-- ### Fixed -->
 
-<!-- ### Security -->
+### Security
+
+- The `dev` and `docs` dependency groups require Python 3.13 or later, which
+  removes vulnerable `docutils` and `filelock` versions from `uv.lock`.
+  The package still supports Python 3.10 or later.
 
 ## [1.2.0] - 2027-01-01
 
